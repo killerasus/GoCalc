@@ -11,7 +11,7 @@ import (
 )
 
 type Calculator struct {
-	stack stack.Stack
+	stack stack.Stack[float64]
 }
 
 func (c *Calculator) Size() int {

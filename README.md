@@ -27,7 +27,7 @@ Compile with `go build -o gorpn.exe gui/fyne/main.go`. Remember that you will ha
 Calculator icons created by [Freepik - Flaticon](https://www.flaticon.com/free-icons/calculator).
 ## Testing
 
-Run tests with `go test ./stack ./calculator ./operations -v` command in the root directory.
+Run tests with `go test ./stack . ./operations -v` command in the root directory.
 
 ## Class Diagram
 
@@ -38,22 +38,22 @@ classDiagram
     Calculator *-- Stack
     Calculator --> Operations
 
-    class IStack {
+    class IStack~T~ {
         <<interface>>
-        +Push(float64)
-        +Pop() float64
-        +Peek() float64
-        +Peeki(int i) (float64, bool)
+        +Push(T)
+        +Pop() (T, bool)
+        +Peek() (T, bool)
+        +Peeki(int i) (T, bool)
         +Size() int
         +IsEmpty() bool
     }
 
-    class Stack  {
-        -float64[]
+    class Stack~T~ {
+        -T[]
     }
 
     class Calculator {
-        -Stack stack
+        -Stack~float64~ stack
         +Size() int
         +Push(float64 a) void
         +Peek() (float64, bool)

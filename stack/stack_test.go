@@ -6,14 +6,14 @@ import (
 )
 
 func TestStackEmpty(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	if !s.IsEmpty() {
 		t.Errorf("Stack is not empty. Size = %d.", s.Size())
 	}
 }
 
 func TestStackPush(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 
 	s.Push(75)
 
@@ -23,7 +23,7 @@ func TestStackPush(t *testing.T) {
 }
 
 func TestStackSize(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	s.Push(1)
 	s.Push(2)
 	s.Push(3)
@@ -36,7 +36,7 @@ func TestStackSize(t *testing.T) {
 }
 
 func TestStackPeekZeroElements(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	_, got := s.Peek()
 	want := false
 	if got {
@@ -45,7 +45,7 @@ func TestStackPeekZeroElements(t *testing.T) {
 }
 
 func TestStackPeek(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	var want float64 = 75
 
 	s.Push(75)
@@ -56,7 +56,7 @@ func TestStackPeek(t *testing.T) {
 }
 
 func TestStackPeekiZeroElements(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	var want bool = false
 
 	_, got := s.Peeki(0)
@@ -67,7 +67,7 @@ func TestStackPeekiZeroElements(t *testing.T) {
 }
 
 func TestStackPeekiMoreThanSize(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	s.Push(1)
 	s.Push(2)
 	s.Push(3)
@@ -80,7 +80,7 @@ func TestStackPeekiMoreThanSize(t *testing.T) {
 }
 
 func TestStackPeekiThreeElements(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	s.Push(1)
 	s.Push(2)
 	s.Push(3)
@@ -114,7 +114,7 @@ func TestStackPeekiThreeElements(t *testing.T) {
 }
 
 func TestStackPopEmpty(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	want := false
 
 	if _, got := s.Pop(); got != want {
@@ -123,7 +123,7 @@ func TestStackPopEmpty(t *testing.T) {
 }
 
 func TestStackPop(t *testing.T) {
-	var s stack.Stack
+	var s stack.Stack[float64]
 	var want float64 = 75
 
 	s.Push(75)
@@ -139,5 +139,34 @@ func TestStackPop(t *testing.T) {
 
 	if got != want {
 		t.Errorf("want %f, got %f.", want, got)
+	}
+}
+
+func TestStackStrings(t *testing.T) {
+	var s stack.IStack[string] = &stack.Stack[string]{}
+	if value, ok := s.Pop(); ok || value != "" {
+		t.Fatalf("empty pop returned (%q, %t)", value, ok)
+	}
+	s.Push("first")
+	s.Push("second")
+	if value, ok := s.Peeki(1); !ok || value != "first" {
+		t.Fatalf("Peeki(1) returned (%q, %t)", value, ok)
+	}
+	if value, ok := s.Pop(); !ok || value != "second" {
+		t.Fatalf("pop returned (%q, %t)", value, ok)
+	}
+	if value, ok := s.Peek(); !ok || value != "first" {
+		t.Fatalf("peek returned (%q, %t)", value, ok)
+	}
+}
+
+func TestStackSlices(t *testing.T) {
+	var s stack.Stack[[]int]
+	if value, ok := s.Peek(); ok || value != nil {
+		t.Fatalf("empty peek returned (%v, %t)", value, ok)
+	}
+	s.Push(nil)
+	if value, ok := s.Pop(); !ok || value != nil {
+		t.Fatalf("stored nil returned (%v, %t)", value, ok)
 	}
 }
